@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Lembaga Inspeksi Teknik (LIT)</title>
+    <style>
+        /* CSS untuk Styling Halaman */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        header {
+            background-color: #0056b3;
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        /* Styling untuk Tab */
+        .tab-container {
+            display: flex;
+            border-bottom: 2px solid #dee2e6;
+            background-color: #f9f9f9;
+        }
+        .tab-button {
+            background-color: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 20px;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #0056b3;
+            transition: background-color 0.3s, color 0.3s, border-bottom 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px; /* Menyelaraskan dengan border-bottom container */
+        }
+        .tab-button:hover {
+            background-color: #e9ecef;
+        }
+        .tab-button.active {
+            color: #003d80;
+            font-weight: 600;
+            border-bottom: 3px solid #0056b3;
+        }
+        /* Konten Tab */
+        .tab-content {
+            display: none;
+            padding: 25px 30px;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .tab-content h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        /* Keterangan Singkatan */
+        .legend {
+            background-color: #e6f7ff;
+            border: 1px solid #b3e0ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .legend h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .legend ul {
+            padding-left: 20px;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+        /* Styling Tabel */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+        tbody tr:nth-child(odd) {
+            background-color: #fdfdfd;
+        }
+        tbody tr:hover {
+            background-color: #f1f3f5;
+        }
+        /* Kolom Nomor dan Spesialisasi */
+        td:first-child {
+            width: 5%;
+            text-align: center;
+        }
+        td:last-child {
+            width: 15%;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Daftar Lembaga Inspeksi Teknik (LIT)</h1>
+        </header>
+
+        <div class="tab-container">
+            <button class="tab-button active" onclick="openTab(event, 'Pembangkitan')">Pembangkitan</button>
+            <button class="tab-button" onclick="openTab(event, 'Pemanfaatan')">Pemanfaatan</button>
+            <button class="tab-button" onclick="openTab(event, 'Distribusi')">Distribusi</button>
+            <button class="tab-button" onclick="openTab(event, 'Transmisi')">Transmisi</button>
+        </div>
+
+        <div id="Pembangkitan" class="tab-content" style="display: block;">
+            <h2>Ruang Lingkup: Instalasi Pembangkitan</h2>
+            
+            <div class="legend">
+                <h3>Keterangan Spesialisasi</h3>
+                <ul>
+                    <li><strong>PLTU:</strong> Pembangkit Listrik Tenaga Uap</li>
+                    <li><strong>PLTG:</strong> Pembangkit Listrik Tenaga Gas</li>
+                    <li><strong>PLTGU:</strong> Pembangkit Listrik Tenaga Gas dan Uap</li>
+                    <li><strong>PLTP:</strong> Pembangkit Listrik Tenaga Panas Bumi</li>
+                    <li><strong>PLTA:</strong> Pembangkit Listrik Tenaga Air</li>
+                    <li><strong>PLTD:</strong> Pembangkit Listrik Tenaga Diesel</li>
+                    <li><strong>PLTMH:</strong> Pembangkit Listrik Tenaga Mikro Hidro</li>
+                    <li><strong>PLTS:</strong> Pembangkit Listrik Tenaga Surya</li>
+                    <li><strong>PLTB:</strong> Pembangkit Listrik Tenaga Bayu (Angin)</li>
+                    <li><strong>PLTM:</strong> Pembangkit Listrik Tenaga Minihidro</li>
+                    <li><strong>PLTBg:</strong> Pembangkit Listrik Tenaga Biogas</li>
+                    <li><strong>PLTBm:</strong> Pembangkit Listrik Tenaga Biomassa</li>
+                    <li><strong>PLTMG:</strong> Pembangkit Listrik Tenaga Mesin Gas</li>
+                    <li><strong>TG:</strong> Turbin Gas</li>
+                </ul>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nomor</th>
+                            <th>Nama Lembaga</th>
+                            <th>Telepon/Email</th>
+                            <th>Alamat</th>
+                            <th>Spesialisasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>PT PLN (Persero) Pusat Sertifikasi</td>
+                            <td>Telp. (021) 7900034, 7892034, 7943450; e-mail: niaga@pin-jaser.co.id</td>
+                            <td>Jl. Laboratorium Duren Tiga Jakarta 12769</td>
+                            <td>PLTU PLTG, PLTGU, PLTP, PLTA PLTD, PLTMH, PLTS, PLTB</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>PT Andalan Mutu Energi</td>
+                            <td>Telp. (022) 7309261, 7309262, 081322909040, 0811218321, 081322040533, Fax. (022) 7331984; e-mail: andalan.mutu.energi@gmail.com</td>
+                            <td>Jl. Palem Raya No.6-8, Soekarno Hatta, Bandung, Jawa Barat 40286</td>
+                            <td>PLTU, PLT, PLTD, PLTMH dan PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>PT Deria Cahaya Gemilang</td>
+                            <td>Telp. (021) 7709863; Email: deria.cg@gmail.com info@litdecagem.co.id</td>
+                            <td>Rukan Pesona View Blok A No 5, Jl. Ir. H. Juanda, Kelurahan Mekar Jaya, Kecamatan Sukajaya, Kota Depok</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>PT. Lintas Prima Energi</td>
+                            <td>Telp. (021) 83795355, Fax. (021) 83795355 email: lintasprimaenergi@gmail.com</td>
+                            <td>Gedung AKLI, JI. KH Abdullah Syafe le No. 37, Lapangan Roos, Tebet, Jakarta Selatan 12840</td>
+                            <td>PLTU, PLTM, PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>PT Layanan Mutu Ketenagalistrikan</td>
+                            <td>Telp: 021-70623159; Fax: 021-8090193; email: jokosutono62@yahoo.com</td>
+                            <td>Jl. Raya Tengah No 15 RT 004/RW 009, Kel. Tengah, Kec. Kramat</td>
+                            <td>PLTU</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>PT Masaryo Gatra Nastiti</td>
+                            <td>Telp. (021) 53163456, Fax. (021) 53163457 email: administrasi@mgn.co.id</td>
+                            <td>Ruko Bidex Blok B No. 21, Jl. Pahlawan Seribu BSD City, Serpong, Kota Tangerang Selatan, Banten 15321</td>
+                            <td>PLTD, FTU, PLTG, PLTA, PLTMH,PLTBg, PLTBm</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>PT Silma Instrumentama</td>
+                            <td>Telp. (021) 7508764, Fax. (021) 75907776, e-mail: ptsilma_instrumentama@yahoo.com</td>
+                            <td>Jl. Ciputat Raya No. 42-H, Pondok Pinang, Jakarta Selatan 12310</td>
+                            <td>PLTD, PLTU</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>PT Mosadewa Energi Konsulindo</td>
+                            <td>Telp. (0251) 7594825, Fax. (0251) 7594825; e-mail: mekon.slo@gmail.com</td>
+                            <td>Bukit Cimanggu City, Taman Mediterania Blok A8 No. 10, Kel. Cibadak Kec. Tanah Sareal Kota Bogor 16168</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>PT Surveyor Indonesia (Persero)</td>
+                            <td>Telp. (021) 5265526, Fax. (021) 5265525 email: surveyorindonesia@ptsi.co.id</td>
+                            <td>Graha Surveyor Indonesia, Jl. Jend. Gatot Subroto Kav. 56 Jakarta Selatan, DKI Jakarta</td>
+                            <td>PLTD, TG, PLTU, PL:TA</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>PT Lintas Sinergi Kompetensi Nasional</td>
+                            <td>Telp. (021) 22837666, Fax. (021) 22837427; e-mail: mail.lskn@gmail.com</td>
+                            <td>Soepomo Office Park Blok N, Jl. DR. Soepomo No. 143, Jakarta Selatan</td>
+                            <td>PLTD, PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>PT Wide & Pin</td>
+                            <td>Telp. (021) 7459434, Fax. (021) 7459016, widepin@widepin.com</td>
+                            <td>Sentra Menteng MN/71 CBD, JI. Dr. GSSJ Sam Ratulangi, Bintaro Jaya Sektor VII, Jakarta 15224, Jakarta Selatan, DKI Jakarta</td>
+                            <td>PLTP</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>PT Sarana Deteksi Energi</td>
+                            <td>Telp. (021) 22967358, (021) 82460361, 081211624624, 081316150150 email: saranadeteksienergi@gmail.com</td>
+                            <td>Ruko Little Cina JD 15 Legenda Wisata Gn. Putri Kabupaten Bogor Jawa Barat 16965</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>PT Nalendra Halilintar Samudra</td>
+                            <td>Telp. (021) 22793388, Hp. 08112996055, Fax. (021) 29049485, email: info@nalendra.id, Website: www.nalendra.id</td>
+                            <td>Ruko Duta Mas Fatmawati Blok B1 No. 34 Cipete Utara Kebayoran Baru</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>PT Pradana Nusa Energi</td>
+                            <td>Telp. (021) 84987154, Fax. (021) 84987154; e-mail: nusaenergi999@gmail.com</td>
+                            <td>Jl. Sumatra Blok B No. 85 RT/RW:004/010, Jatibening Kec. Pondok Gede, Kota Bekasi, Jawa Barat</td>
+                            <td>PLTD.</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>PT Bangun Rancang Engineering</td>
+                            <td>Telp. (021) 50812001, Fax. (021) 50812003; e-mail: bangun.rancang.engineering@gmail.com</td>
+                            <td>Menara 165 Lt. 4, Jl. TB Simatupang Kav. 1, Kel. Cilandak Timur, Kec. Pasar Minggu</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td>PT Energi Solusi Borneo</td>
+                            <td>Telp. (0541) 4111646/085347580444, 0811555748; Email. energisb@gmail.com</td>
+                            <td>Jl. P. Suryantara Ruko Komplek Puspita Bukit Pinang No. 02,RT. 05, Kel. Samarinda Ulu, Kota Samarinda, Kalimantan Timur</td>
+                            <td>PLTD, PLTU, PLTG, PLTGU</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td>PT Sabda Duta Paramitha</td>
+                            <td>Telp. (031) 8291426, Fax. (031) 8272454 email: sabda.duta@gmail.com</td>
+                            <td>Jl. Gayung Kebonsari XI/4 Surabaya, Jawa Timur</td>
+                            <td>PLTD, PLTU, PLTG, PLTBm dan PLTBG</td>
+                        </tr>
+                        <tr>
+                            <td>18</td>
+                            <td>PT Prima Teknik System</td>
+                            <td>Telp. (031) 8538222, 8553222, Fax. (021) 8550181; e-mail: marketing@primateksys.com</td>
+                            <td>Komplek Pertokoan & Perkantoran Gateway F-20, Jl. Raya Waru, Aloha, Sidoarjo 61256</td>
+                            <td>PLTU, PLTGU, PLTA PLTD, PLTS, PLTMH</td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td>PT SUCOFINDO (Persero)</td>
+                            <td>Telp. (021) 7983666 Ext. 1116, 1124; Fax. (021) 7986473, 7983888; e-mail: vtobing@sucofindo.co.id</td>
+                            <td>Graha Sucofindo, Jl. Raya Pasar Minggu Kav.34, Jakarta Selatan, DKI Jakarta</td>
+                            <td>PLTG, PLTD, PLTA, PLTMH, PLTS, PLTBm, PLTBg, PLTMG, PLTP </td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td>PT Deteksi Instalasi Nasional</td>
+                            <td>Telp. (022) 87241369, 87242845; Fax. (022) 8724 2736; e-mail: deteksi.instalasi.nasional@gmail.com</td>
+                            <td>Surapati Core blok F-7, JI. PHH Mustofa No. 39, Bandung 40192</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td>PT Biro Klasifikasi Indonesia</td>
+                            <td>Telp. (021) 4301017, Fax. (021) 4300139; e-mail: agus.sunarto@bki.co.id</td>
+                            <td>Jl. Yos Sudarso No. 38-39, RT 006/010, Kel. Kebon Bawang, Kec. Tanjung Priok, Jakarta Utara</td>
+                            <td>PLTP, PLTD, PLTG, PLTGU</td>
+                        </tr>
+                        <tr>
+                            <td>22</td>
+                            <td>PT Energy Solusi Electrindo</td>
+                            <td>Telp. (021) 45850763, Fax. (021) 45850763; e-mail: information@eseslo.com</td>
+                            <td>Ruko Bukit Gading Mediterania Blok AA-15 Lt. 2, Jl. Boulevard Bukit Gading Raya, Jakarta 14240</td>
+                            <td>PLTD, PLTU, PLTG, PLTGU</td>
+                        </tr>
+                        <tr>
+                            <td>23</td>
+                            <td>PT Izza Elektrika Inspeksi Solusindo</td>
+                            <td>Telp/Fax. (0291) 682267, Email. izza.inspeksi@gmail.com</td>
+                            <td>Jl. Jogoloyo RT 07/ RW 07, Kec. Wonosalam, Kab Demak, Jawa Tengah</td>
+                            <td>PLTD, PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>24</td>
+                            <td>PT Sertifikasi Mandiri Sejahtera</td>
+                            <td>Telp. (021) 70710571, Fax. (021) 7205949 email: ptsms.2011@yahoo.co.id</td>
+                            <td>Komplek Golden Plaza Fatmawati J27 Lantai 2, Jl. RS Fatmawati No. 15, Kel. Gandaria Selatan Kec. Cilandak, Kota Administrasi Jakarta Selatan, DKI Jakarta</td>
+                            <td>PLTD,PLTMH, PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td>PT Serkolinas Aman Nusantara</td>
+                            <td>Telp. (021) 2187416, (021) 2187416; e-mail: serkolinas.amannusantara@gmail.com</td>
+                            <td>Ruko Taman Pondok Kelapa Blok D.1 Jl. Raya Pondok Kelapa, Duren Sawit Jakarta Timur</td>
+                            <td>PLTD dan PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>26</td>
+                            <td>PT Serlindo Prima Energi</td>
+                            <td>Telp. (022) 87272624; email: office.serlindo@gmail.com</td>
+                            <td>Jalan Ph.h. Mustofa, Komp.Surapati Core Blok L No.12, Pasirlayung Pasirlayung Ciheunving Kidul</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>27</td>
+                            <td>PT Lentera Energi Abadi</td>
+                            <td>021-21381712</td>
+                            <td>Gd. Ideal Bussines Center Lt.2, Jl. Manunggal Pratama No.8. Cipinang Melayu, Jakarta Timur, Cipinang Melayu Makasar</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>28</td>
+                            <td>PT Andalan Mutu Energi</td>
+                            <td>022-7309261,022-7331984</td>
+                            <td>Jl. Palem Raya No. 6-8, Komplek Palem Permai, Soekarno-hatta Jatisari Buah Batu, Bandung, Jawa Barat</td>
+                            <td>PLTGU, PLTBg, PLTBm, PLTSa</td>
+                        </tr>
+                        <tr>
+                            <td>29</td>
+                            <td>PT Ira Konsultan Indonesia</td>
+                            <td>021-78892217</td>
+                            <td>Jl. H. Abdul Hamid No.47 Cawang Kramatjati, Jakarta Timur, DKI Jakarta</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>30</td>
+                            <td>PT Arexas Indonesia</td>
+                            <td>0542-878299</td>
+                            <td>Komplek Bds li Blok T No.21 F Sungainangka Balikpapan Selatan, Kota Balikpapan, Kalimantan timur</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>31</td>
+                            <td>PT Super Power Teknindo</td>
+                            <td>0778-417138</td>
+                            <td>Komplek Batama Blok D No 9 Kelurahan Lubuk Baja Kota Kecamatan Lubuk Baja, Kota Batam, Kepulauan Riau</td>
+                            <td>PLTD, PLTS, PLTU, PLTG</td>
+                        </tr>
+                        <tr>
+                            <td>32</td>
+                            <td>PT Kemilau Cahaya Perkasa</td>
+                            <td>HP 082170492424</td>
+                            <td>Jl. Yos Sudarso Gg. Jahan 8 No.2c RT 001 Kampung Baru Tanjung Pinang Barat, Kota Tanjung Pinang, Kepulauan Riau</td>
+                            <td>PLTD, PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>33</td>
+                            <td>PT Indonesia Ofisial Sertifikasi Hutama</td>
+                            <td>HP 081234546624</td>
+                            <td>Perum Gunungsari Indah Blok Aa No.15 Rt 005 Rw 006 Kedurud Karangpilang, Kota Surabaya, Jawa Timur</td>
+                            <td>PLTD, PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>34</td>
+                            <td>PT JASA INSPEKSI KETENAGALISTRIKAN</td>
+                            <td>HP 081372761823</td>
+                            <td>Jl. Raya Padang- Bukittinggi KM 45 Sicincin, Desa/Kelurahan Sicincin, Kec. 2 x 11 Enam Lingkuang, Kab. Padang Pariaman, Provinsi Sumatera Barat</td>
+                            <td>PLTA, PLTS, PLTD, PLTU</td>
+                        </tr>
+                        <tr>
+                            <td>35</td>
+                            <td>PT Indo Karya Senior</td>
+                            <td>Telp. (021) 7654870, Fax. (021) 7654871; e-mail: iks@indokaryasenior.com</td>
+                            <td>Ruko Fatmawati Mas Blok I No.106, Jl. Fatmawati Raya Kav. 20, Kel. Cilandak Barat, Kec. Cilandak, Jakarta Selatan</td>
+                            <td>PLTA, PLTM, PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>36</td>
+                            <td>PT Rekayasa Daya Energi</td>
+                            <td>Telp. (0411) 453966, Fax. (0411) 453966, Email. rekayasadayaenergi@gmail.com</td>
+                            <td>JI. Aroepala (JI. Hertasning Baru), Permata Hijau X/06, Kel. Pandang Kec. Panakukang</td>
+                            <td>PLTD, PLTMH</td>
+                        </tr>
+                        <tr>
+                            <td>37</td>
+                            <td>PT Gold Nusantara Abadi</td>
+                            <td>Telp. 083818004900; e-mail: gna_slo@yahoo.com</td>
+                            <td>Ruko Sentral Niaga Kalimalang Blok A2 No. 9, Jl. Ahmad Yani, Bekasi 14114</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>38</td>
+                            <td>PT Elektrindo Multikarya Abadi</td>
+                            <td>Telp. (024) 76431371, Email. elektrindo.mk1@gmail.com</td>
+                            <td>Jl. Puspanjolo Timur Raya No. 94A, Kel. Cabean, Kec. Semarang Barat, Semarang, Jawa Tengah</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>39</td>
+                            <td>PT Sinar Trikarya Mandiri</td>
+                            <td>Telp. (021) 85504032; Email. sinar3karya@gmail.com</td>
+                            <td>Grand Residence Blok Dharmawangsa AB5 No. 7, Desa Cijengkol, Kecamatan Setu, Kabupaten Bekasi, Jawa Barat</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>40</td>
+                            <td>PT Daya Elektrika Nusantaratama</td>
+                            <td>Telp. (021) 29613933, Fax. (021) 29613933; e-mail: dayaelektrika@yahoo.com</td>
+                            <td>Gedung IS Plaza Lt. 8, Ruang 801, Jl. Raya Pramuka Kav. 150, Kec, Matraman, Jakarta Timur, DKI Jakarta</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>41</td>
+                            <td>PT Sarana Multi Semesta</td>
+                            <td>e-mail: saranamultisemesta@gmail.com</td>
+                            <td>Jl. Ngumban Surbakti No.17 A Tanjung Sari Kec. Medan Selayang, Kota Medan,</td>
+                            <td>PLTD;</td>
+                        </tr>
+                        <tr>
+                            <td>42</td>
+                            <td>PT Lembaga Inspeksi Teknik Hakit</td>
+                            <td>Telp. (021) 2753 1389, Fax. (021) 2753 1389; e-mail:-</td>
+                            <td>Graha Induk KUD Lantai 6, Jalan Warung Buncut Raya No 18-20 RT 011 RW 005, Kelurahan Pejatin Barat, Kecamatan Pasar Minggu, Kota Administrasi Jakarta Selatan, DKI Jakarta</td>
+                            <td>PLTU, PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>43</td>
+                            <td>PT Deteksi Energi Nasional</td>
+                            <td>Telp. 20503836, Fax. 20503836; e-mail: pt.den.oss@gmail.com, LSI.Competency@gmail.com</td>
+                            <td>Komp. Surapati Core Blok K-7, Jl. PPH.Mustofa No. 39 RT 004/010 Kel. Pasirlayung, Kec. Cibeuning Kidul, Kota Bandung, Jawa Barat</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>44</td>
+                            <td>PT Sertifikasi Instalasi Prima Nawa Sinergi</td>
+                            <td>Telp. (0247) 472456, Fax. (0247) 472456; e-mail: sipsinergi9@gmail.com</td>
+                            <td>Jl. Bukit Agung Blok A No. 1a Sumurboto Banyumanik, Kota Semarang, Jawa Tengah</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>45</td>
+                            <td>PT Energi Solusi Nasional</td>
+                            <td>Telp. (022) 2517600, Fax. (022) 2517600; e-mail: energisolusinasional@gmail.com</td>
+                            <td>Jl. Cigadung Raya Selatan, No.35 RT.006 RW.008 Kel. Cigadung, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>46</td>
+                            <td>PT Pemeriksa Instalasi Tegangan Menengah</td>
+                            <td>Telp. (022) 88885578, (022) 88885578; e-mail: pitmindonesia2020@gmail.com</td>
+                            <td>Jl. Terusan Jakarta No. 330 Kav. 25 Sukamiskin Arcamanik, Kota bNdung, Jawa Barat</td>
+                            <td>PLTD. PLTU, PLTS, PLTMh</td>
+                        </tr>
+                        <tr>
+                            <td>47</td>
+                            <td>PT Berlian Energi Mandiri</td>
+                            <td>Telp. (0251) 7571947, (0251) 7571947; e-mail: berlianenergimandiri@gmail.com</td>
+                            <td>Ruko Green Patio No. 7, Jalan Pndok Rajeg Rt.005/005 Tengah Clbinong, Kab. Bogor, Jawa Barat</td>
+                            <td>PLTD </td>
+                        </tr>
+                        <tr>
+                            <td>48</td>
+                            <td>PT Riksauji Instalasi Tegangan Menengah</td>
+                            <td>Telp. 081313101437, 081313101437; e-mail:pt.ritme.instalasi@gmail.com</td>
+                            <td>Jl. Darmodiharjo Rt049/006 No. 11 Sukamelang Subang, Kab, Subang, Jawa Barat</td>
+                            <td>PLTD. PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>49</td>
+                            <td>PT Aspetrall Sertifikasi Listrik Indonesia</td>
+                            <td>Telp. (022) 20270741 Fax. (022) 20270741; e-mail: aspetrallindonesia@gmail.com</td>
+                            <td>Komplek Bumi Sariwangi II No. 11 Rt.004 Rw.008 Sariwangi Parongpong Kab. Bandung Barat, Jawa Barat</td>
+                            <td>PLTD dan PLTS</td>
+                        </tr>
+                        <tr>
+                            <td>50</td>
+                            <td>PT Global Sertifikasi Jaya</td>
+                            <td>Telp. (021) 55691199, Fax. -; e-mail: globalsertifikasijaya@gmail.com</td>
+                            <td>Ruko Villa Melati Mas Square Blok A-1 No. 21, Jl. Raya Serpong Lengkong Karya Serpong Utara, Kota Tangerang Selatan, Banten</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>51</td>
+                            <td>PT Hikmah Bensonindo Karunia</td>
+                            <td>Telp. (021) 84301533, Fax. (021) 84301533; e-mail: hikmahbensonindokarunia@gmail.com</td>
+                            <td>Jl. Raya Bina Marga No. 87a Cipayung, Kota Adm, Jakarta Timur, DKI Jakarta</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>52</td>
+                            <td>PT Sertifikasi Mutu Instalasi Listrik Tegangan Rendah</td>
+                            <td>Telp. (0421) 2915405, Fax. (0421) 2915405; e-mail: pt.semilter88@gmail.com</td>
+                            <td>Kompleks BTN Pondok Indah No. 08 Lumpue Bacukiki Barat Kota Pare Pare, Sulawesi Selatan</td>
+                            <td>PLTD</td>
+                        </tr>
+                        <tr>
+                            <td>53</td>
+                            <td>PT Marka Inspektindo Technical</td>
+                            <td>Telp. (021) 86606666, Fax. (021) 86604118; e-mail: contact@marindotech.co.id</td>
+                            <td>Jl. Raya Pondok Kopi Kav. PA 6 & 7 Jakarta</td>
+                            <td>PLTD</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="Pemanfaatan" class="tab-content">
+            <h2>Ruang Lingkup: Instalasi Pemanfaatan</h2>
+
+            <div class="legend">
+                <h3>Keterangan Spesialisasi</h3>
+                <ul>
+                    <li><strong>TR:</strong> Tegangan Rendah (Low Voltage)</li>
+                    <li><strong>TM:</strong> Tegangan Menengah (Medium Voltage)</li>
+                    <li><strong>TT:</strong> Tegangan Tinggi (High Voltage)</li>
+                </ul>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nomor</th>
+                            <th>Nama Lembaga</th>
+                            <th>Telepon/Email</th>
+                            <th>Alamat</th>
+                            <th>Spesialisasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>PT Konsuil Perdana Indonesia (KONSUIL)</td>
+                            <td>Telp. (021) 7973430, Fax. (021) 7985274; e-mail: ptkpi.pusat@yahoo.com</td>
+                            <td>Jl. Duren Tiga Raya No. 100, Jakarta Selatan 12760 (Komplek Perkantoran PT. PLN Area Lenteng Agung)</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>PT Perintis Perlindungan Instalasi Listrik Nasional (PPILN)</td>
+                            <td>Telp. (0291) 6905519, 685219, 686119, Fax. (0291) 6904219; e-mail: ppiln_pusat@yahoo.com</td>
+                            <td>Jl. Pemuda No.55, Demak, Jawa Tengah.</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>PT Jasa Kelistrikan Indonesia (JKI)</td>
+                            <td>Telp. (021) 27650120; e-mail: jkijakarta1@gmail.com</td>
+                            <td>Komplek Golden Plaza Fatmawati Blok A22, Lantai 1 dan 2 Cilandak, Jakarta</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>PT Serkolinas Aman Nusantara (SERKOLINAS)</td>
+                            <td>Telp. (021) 21874816, Fax: (021) 21874816, e-mail: serkolinas.amannusantara@gmail.com</td>
+                            <td>Ruko Taman Pondok Kelapa Blok D No.1 Jl. Pondok Kelapa Raya - Jakarta Timur</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>PT. Inspeksi Instalasi Listrik Indonesia (TRIEPEL I)</td>
+                            <td>Telp. (021) 7397056, Fax. (021) 7396974; e-mail: pt.triepel.i@gmail.com</td>
+                            <td>Grha LPJKN Lt. V. Jl. Arteri Pondok Indah No. 82, Kebayoran Lama - Jakarta Selatan 12240</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>PT Sertifikasi Instalasi Prima (SIP)</td>
+                            <td>Telp. (024) 76407217; e-mail: sipnasional@gmail.com</td>
+                            <td>Jl. Jatiluhur No.71, Semarang 50261 Indonesia</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>PT Jasa Sertifikasi Indonesia (JASERINDO)</td>
+                            <td>Telp. (022) 7304460, Fax. (022) 7319887; e-mail: jaserindo@yahoo.com</td>
+                            <td>Jalan Wartawan IV No. 13 Bandung, Jawa Barat, Indonesia</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>PT Intek Electrical Indonesia (INTEK)</td>
+                            <td>Telp. (0287) 471868, Fax. (0287) 471868; e-mail: intek.indonesia@gmail.com</td>
+                            <td>JL.Yos sudarso 139 A Gombong, Kab. Kebumen, Jawa Tengah</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>PT Jasa Inspeksi Kelistrikan Indonesia (JIKI)</td>
+                            <td>Telp. (0421) 2915536, 082 117 669966; e-mail: madedastra13@yahoo.com</td>
+                            <td>Taman Sari, Desa Tommo, Mamuju, Sulawesi Barat</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>PT Sertifikasi Instalasi Pelanggan Listrik Nusantara (SIPLN)</td>
+                            <td>Telp/HP: (021) 2939 1207 email: siplnpusat@gmail.com</td>
+                            <td>Graha Astranawa, Jl. Gayungsari Timur No. VIII-IX Blok MGR Kel. Menanggal Kec.</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>PT PLN (Persero) Pusat Sertifikasi</td>
+                            <td>Telp. (021) 7900034, 7892034, 7943450; e-mail: niaga@pin-jaser.co.id</td>
+                            <td>Jl. Laboratorium Duren Tiga Jakarta 12769</td>
+                            <td>TT dan TM</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>PT Andalan Mutu Energi</td>
+                            <td>Telp. (022) 7309261, 7309262, 081322909040, 0811218321, 081322040533, Fax. (022) 7331984; e-mail: andalan.mutu.energi@gmail.com</td>
+                            <td>Jl. Palem Raya No.6-8, Soekarno Hatta, Bandung, Jawa Barat 40286</td>
+                            <td>TT dan TM.</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>PT Deria Cahaya Gemilang</td>
+                            <td>Telp. (021) 7709863; Email: deria.cg@gmail.com info@litdecagem.co.id</td>
+                            <td>Rukan Pesona View Blok A No 5, Jl. Ir. H. Juanda, Kelurahan Mekar Jaya, Kecamatan Sukajaya, Kota Depok</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>PT. Lintas Prima Energi</td>
+                            <td>Telp. (021) 83795355, Fax. (021) 83795355 email: lintasprimaenergi@gmail.com</td>
+                            <td>Gedung AKLI, JI. KH Abdullah Syafe le No. 37, Lapangan Roos, Tebet, Jakarta Selatan 12840</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>PT Masaryo Gatra Nastiti</td>
+                            <td>Telp. (021) 53163456, Fax. (021) 53163457 email: administrasi@mgn.co.id</td>
+                            <td>Ruko Bidex Blok B No. 21, Jl. Pahlawan Seribu BSD City, Serpong, Kota Tangerang Selatan, Banten 15321</td>
+                            <td>TT dan TM</td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td>PT Sumber Teknik Instalasi Kelistrikan</td>
+                            <td>Telp. (0291) 6905519, Fax. (0291) 6904219; e-mail: stikindonesia@gmail.com</td>
+                            <td>Jl. Pemuda No 55, Kabupaten Demak, Jawa Tengah 59511</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td>PT Silma Instrumentama</td>
+                            <td>Telp. (021) 7508764, Fax. (021) 75907776, e-mail: ptsilma_instrumentama@yahoo.com</td>
+                            <td>Jl. Ciputat Raya No. 42-H, Pondok Pinang, Jakarta Selatan 12310</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>18</td>
+                            <td>PT Mosadewa Energi Konsulindo</td>
+                            <td>Telp. (0251) 7594825, Fax. (0251) 7594825; e-mail: mekon.slo@gmail.com</td>
+                            <td>Bukit Cimanggu City, Taman Mediterania Blok A8 No. 10, Kel. Cibadak Kec. Tanah Sareal Kota Bogor 16168</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td>PT Surveyor Indonesia (Persero)</td>
+                            <td>Telp. (021) 5265526, Fax. (021) 5265525 email: surveyorindonesia@ptsi.co.id</td>
+                            <td>Graha Surveyor Indonesia, Jl. Jend. Gatot Subroto Kav. 56 Jakarta Selatan, DKI Jakarta</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td>PT Lintas Sinergi Kompetensi Nasional</td>
+                            <td>Telp. (021) 22837666, Fax. (021) 22837427; e-mail: mail.lskn@gmail.com</td>
+                            <td>Soepomo Office Park Blok N, Jl. DR. Soepomo No. 143, Jakarta Selatan</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td>PT Multi Energytama Nusantara</td>
+                            <td>Telp. (031) 8290293, Fax. (031) 8290293; e-mail: multienergytama.nusantara@gmail.com</td>
+                            <td>Jl. Ketintang Selatan I No. 2 Kav. 101, Surabaya</td>
+                            <td> TT dan TM.</td>
+                        </tr>
+                        <tr>
+                            <td>22</td>
+                            <td>PT Sarana Deteksi Energi</td>
+                            <td>Telp. (021) 22967358, (021) 82460361, 081211624624, 081316150150 email: saranadeteksienergi@gmail.com</td>
+                            <td>Ruko Little Cina JD 15 Legenda Wisata Gn. Putri Kabupaten Bogor Jawa Barat 16965</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>23</td>
+                            <td>PT Nalendra Halilintar Samudra</td>
+                            <td>Telp. (021) 22793388, Hp. 08112996055, Fax. (021) 29049485, email: info@nalendra.id, Website: www.nalendra.id</td>
+                            <td>Ruko Duta Mas Fatmawati Blok B1 No. 34 Cipete Utara Kebayoran Baru</td>
+                            <td> TM.</td>
+                        </tr>
+                        <tr>
+                            <td>24</td>
+                            <td>PT. Inspeksi Sumber Energi</td>
+                            <td>Telp./Fax (021) 47868540, email: info@is-energi.co.id</td>
+                            <td>Jl. Tubagus Badarudin No. 1 Rt 006/001, Kel. Jatinegara Kaum, Kec Pulogadung, Jakarta Timur 13250</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td>PT. Inspeksi Sumber Energi</td>
+                            <td>Telp./Fax (021) 47868540, email: info@is-energi.co.id</td>
+                            <td>Jl. Tubagus Badarudin No. 1 Rt 006/001, Kel. Jatinegara Kaum, Kec Pulogadung, Jakarta Timur 13250</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>26</td>
+                            <td>PT Pradana Nusa Energi</td>
+                            <td>Telp. (021) 84987154, Fax. (021) 84987154; e-mail: nusaenergi999@gmail.com</td>
+                            <td>Jl. Sumatra Blok B No. 85 RT/RW:004/010, Jatibening Kec. Pondok Gede, Kota Bekasi, Jawa Barat</td>
+                            <td> TM .</td>
+                        </tr>
+                        <tr>
+                            <td>27</td>
+                            <td>PT Pemeriksaan Instalasi Listrik Arus Rendah (PILAR)</td>
+                            <td>0251-8394444</td>
+                            <td>Jalan Ahmad Adnawijaya Panduraya No. 58 Kel. Tegal Gundil Kec. Bogor Utara, Kota Bogor.</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>28</td>
+                            <td>PT Pemeriksa Instalasi Listrik Nasional (PILN)</td>
+                            <td>Telp. (022) 88885578; e-mail: pilnindonesia2020@gmail.com</td>
+                            <td>JL. Terusan Jakarta no 330 Kav 25, BANDUNG, 40293</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>29</td>
+                            <td>PT Radifela Lintek Indonesia (LINTEK)</td>
+                            <td>Telp. (021) 8853894; FAX: (021) 8855068; e-mail: lintek.indonesia@gmail.com</td>
+                            <td>Jalan Setu Raya no 2 A Bintara Jaya, Bekasi 17136, Jawa Barat - Indonesia</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>30</td>
+                            <td>PT Jasa Pemeriksaan Instalasi Kelistrikan Indonesia (JAPINDO)</td>
+                            <td>(031) 3557181</td>
+                            <td>Jl. Perak Barat No 85, Surabaya, Jawa Timur</td>
+                            <td>TR</td>
+                        </tr>
+                        <tr>
+                            <td>31</td>
+                            <td>PT Energi Solusi Borneo</td>
+                            <td>Telp. (0541) 4111646/085347580444, 0811555748; Email. energisb@gmail.com</td>
+                            <td>Jl. P. Suryantara Ruko Komplek Puspita Bukit Pinang No. 02,RT. 05, Kel. Samarinda Ulu, Kota Samarinda, Kalimantan Timur</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>32</td>
+                            <td>PT Prima Teknik System</td>
+                            <td>Telp. (031) 8538222, 8553222, Fax. (021) 8550181; e-mail: marketing@primateksys.com</td>
+                            <td>Komplek Pertokoan & Perkantoran Gateway F-20, Jl. Raya Waru, Aloha, Sidoarjo 61256</td>
+                            <td>TT, TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>33</td>
+                            <td>PT SUCOFINDO (Persero)</td>
+                            <td>Telp. (021) 7983666 Ext. 1116, 1124; Fax. (021) 7986473, 7983888; e-mail: vtobing@sucofindo.co.id</td>
+                            <td>Graha Sucofindo, Jl. Raya Pasar Minggu Kav.34, Jakarta Selatan, DKI Jakarta</td>
+                            <td>TM, TT </td>
+                        </tr>
+                        <tr>
+                            <td>34</td>
+                            <td>PT Pelita Hati SLO</td>
+                            <td>Telp. 08129395595, 087888780448, Fax. (021) 8404690 email: pelitahati_slo@yahoo.co.id</td>
+                            <td>Jl. H. Matalih No. 121 RT. 009 RW. 010, Kel. Bintara Jaya, Kec. Bekasi Barat, Kota Bekasi, Jawa Barat</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>35</td>
+                            <td>PT Energy Solusi Electrindo</td>
+                            <td>Telp. (021) 45850763, Fax. (021) 45850763; e-mail: information@eseslo.com</td>
+                            <td>Ruko Bukit Gading Mediterania Blok AA-15 Lt. 2, Jl. Boulevard Bukit Gading Raya, Jakarta 14240</td>
+                            <td>TT, TM</td>
+                        </tr>
+                        <tr>
+                            <td>36</td>
+                            <td>PT Izza Elektrika Inspeksi Solusindo</td>
+                            <td>Telp/Fax. (0291) 682267, Email. izza.inspeksi@gmail.com</td>
+                            <td>Jl. Jogoloyo RT 07/ RW 07, Kec. Wonosalam, Kab Demak, Jawa Tengah</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>37</td>
+                            <td>PT Sertifikasi Mandiri Sejahtera</td>
+                            <td>Telp. (021) 70710571, Fax. (021) 7205949 email: ptsms.2011@yahoo.co.id</td>
+                            <td>Komplek Golden Plaza Fatmawati J27 Lantai 2, Jl. RS Fatmawati No. 15, Kel. Gandaria Selatan Kec. Cilandak, Kota Administrasi Jakarta Selatan, DKI Jakarta</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>38</td>
+                            <td>PT Serkolinas Aman Nusantara</td>
+                            <td>Telp. (021) 2187416, (021) 2187416; e-mail: serkolinas.amannusantara@gmail.com</td>
+                            <td>Ruko Taman Pondok Kelapa Blok D.1 Jl. Raya Pondok Kelapa, Duren Sawit Jakarta Timur</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>39</td>
+                            <td>PT Serlindo Prima Energi</td>
+                            <td>Telp. (022) 87272624; email: office.serlindo@gmail.com</td>
+                            <td>Jalan Ph.h. Mustofa, Komp.Surapati Core Blok L No.12, Pasirlayung Pasirlayung Ciheunving Kidul</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>40</td>
+                            <td>PT Lentera Energi Abadi</td>
+                            <td>021-21381712</td>
+                            <td>Gd. Ideal Bussines Center Lt.2, Jl. Manunggal Pratama No.8. Cipinang Melayu, Jakarta Timur, Cipinang Melayu Makasar</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>41</td>
+                            <td>PT Ans Samudra Tehnik</td>
+                            <td>021-593411236</td>
+                            <td>Jalan Raya Mauk Km 17, Kampung Buaran Armaya Rt 16 Rw 04 Kel. Tegal</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>42</td>
+                            <td>PT Super Power Teknindo</td>
+                            <td>0778-417138</td>
+                            <td>Komplek Batama Blok D No 9 Kelurahan Lubuk Baja Kota Kecamatan Lubuk Baja, Kota Batam, Kepulauan Riau</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>43</td>
+                            <td>PT Kemilau Cahaya Perkasa</td>
+                            <td>HP 082170492424</td>
+                            <td>Jl. Yos Sudarso Gg. Jahan 8 No.2c RT 001 Kampung Baru Tanjung Pinang Barat, Kota Tanjung Pinang, Kepulauan Riau</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>44</td>
+                            <td>PT Indonesia Ofisial Sertifikasi Hutama</td>
+                            <td>HP 081234546624</td>
+                            <td>Perum Gunungsari Indah Blok Aa No.15 Rt 005 Rw 006 Kedurud Karangpilang, Kota Surabaya, Jawa Timur</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>45</td>
+                            <td>PT JASA INSPEKSI KETENAGALISTRIKAN</td>
+                            <td>HP 081372761823</td>
+                            <td>Jl. Raya Padang- Bukittinggi KM 45 Sicincin, Desa/Kelurahan Sicincin, Kec. 2 x 11 Enam Lingkuang, Kab. Padang Pariaman, Provinsi Sumatera Barat</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>46</td>
+                            <td>PT Indo Karya Senior</td>
+                            <td>Telp. (021) 7654870, Fax. (021) 7654871; e-mail: iks@indokaryasenior.com</td>
+                            <td>Ruko Fatmawati Mas Blok I No.106, Jl. Fatmawati Raya Kav. 20, Kel. Cilandak Barat, Kec. Cilandak, Jakarta Selatan</td>
+                            <td>TT, TM.</td>
+                        </tr>
+                        <tr>
+                            <td>47</td>
+                            <td>PT Rekayasa Daya Energi</td>
+                            <td>Telp. (0411) 453966, Fax. (0411) 453966, Email. rekayasadayaenergi@gmail.com</td>
+                            <td>JI. Aroepala (JI. Hertasning Baru), Permata Hijau X/06, Kel. Pandang Kec. Panakukang</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>48</td>
+                            <td>PT Deteksi Jasa Ketenagalistrikan</td>
+                            <td>Telp. (021) 6590127, Fax. (021) 6590127; e-mail: devinurtsyani@gmail.com</td>
+                            <td>JI. Taman Sari VIII No. 27 A, RT 2 RW 6, Kel. Taman Sari, Kec. Taman Sari, Jakarta Barat, DKI Jakarta</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>49</td>
+                            <td>PT Gold Nusantara Abadi</td>
+                            <td>Telp. 083818004900; e-mail: gna_slo@yahoo.com</td>
+                            <td>Ruko Sentral Niaga Kalimalang Blok A2 No. 9, Jl. Ahmad Yani, Bekasi 14114</td>
+                            <td>TM;</td>
+                        </tr>
+                        <tr>
+                            <td>50</td>
+                            <td>PT Sarana Listrik Industri</td>
+                            <td>Telp. (0251) 8318239, (0251)7564327; e-mail: sliforslo@gmail.com</td>
+                            <td>Jl. Raya Pajajaran, Komp. BPT C12 RT 004/RW006, Kel. Babakan, Bogor, Jawa Barat</td>
+                            <td> TM.</td>
+                        </tr>
+                        <tr>
+                            <td>51</td>
+                            <td>PT Elektrindo Multikarya Abadi</td>
+                            <td>Telp. (024) 76431371, Email. elektrindo.mk1@gmail.com</td>
+                            <td>Jl. Puspanjolo Timur Raya No. 94A, Kel. Cabean, Kec. Semarang Barat, Semarang, Jawa Tengah</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>52</td>
+                            <td>PT Sinar Trikarya Mandiri</td>
+                            <td>Telp. (021) 85504032; Email. sinar3karya@gmail.com</td>
+                            <td>Grand Residence Blok Dharmawangsa AB5 No. 7, Desa Cijengkol, Kecamatan Setu, Kabupaten Bekasi, Jawa Barat</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>53</td>
+                            <td>PT Cikarang Energi Power</td>
+                            <td>Telp. 081294337119, email: cikarangenergipower@yahoo.com</td>
+                            <td>Kp. Kepuh RT 002 RW 003 Desa Karang Bahagia Kec. Karang Bahagia Kab. Bekasi, Jawa Barat</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>54</td>
+                            <td>PT Canggah Surya Kusumah</td>
+                            <td>Telp. (021) 48705603, Fax. (021) 48705605; e-mail: ptcsk18@gmail.com</td>
+                            <td>Ruko Pulo Gebang Permai Blok F No. 12A, RT. 006 RW. 012 Kel. Pulo Gebang Kec. Cakung Kota Adm. Jakarta Timur, DKI Jakarta</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>55</td>
+                            <td>PT Karya Inspeksi Kelistrikan Indonesia</td>
+                            <td>Telp. (0421) 2915536, Fax. (0421) 2915536; e-mail: pt.kikisulbar@gmail.com</td>
+                            <td>Lorong 2 Desa Tommo, Kel. Tommo, Kec. Tommo, Kabupaten Mamuju, Sulawesi Barat</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>56</td>
+                            <td>PT Deteksi Energi Nasional</td>
+                            <td>Telp. 20503836, Fax. 20503836; e-mail: pt.den.oss@gmail.com, LSI.Competency@gmail.com</td>
+                            <td>Komp. Surapati Core Blok K-7, Jl. PPH.Mustofa No. 39 RT 004/010 Kel. Pasirlayung, Kec. Cibeuning Kidul, Kota Bandung, Jawa Barat</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>57</td>
+                            <td>PT Inspeksi Ketenagalistrikan Nasional</td>
+                            <td>Telp. (0283) 4542333, Fax. (0283) 4542333; e-mail: ptinkenas@gmail.com</td>
+                            <td>Jl. Pemaron No.111 Rt.016 Rw.004 Harjosari Lor Adiwerna, Kab, Tegal, Jawa Tengah</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>58</td>
+                            <td>PT Energi Solusi Nasional</td>
+                            <td>Telp. (022) 2517600, Fax. (022) 2517600; e-mail: energisolusinasional@gmail.com</td>
+                            <td>Jl. Cigadung Raya Selatan, No.35 RT.006 RW.008 Kel. Cigadung, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>59</td>
+                            <td>PT Pemeriksa Instalasi Tegangan Menengah</td>
+                            <td>Telp. (022) 88885578, (022) 88885578; e-mail: pitmindonesia2020@gmail.com</td>
+                            <td>Jl. Terusan Jakarta No. 330 Kav. 25 Sukamiskin Arcamanik, Kota bNdung, Jawa Barat</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>60</td>
+                            <td>PT Berlian Energi Mandiri</td>
+                            <td>Telp. (0251) 7571947, (0251) 7571947; e-mail: berlianenergimandiri@gmail.com</td>
+                            <td>Ruko Green Patio No. 7, Jalan Pndok Rajeg Rt.005/005 Tengah Clbinong, Kab. Bogor, Jawa Barat</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>61</td>
+                            <td>PT Riksauji Instalasi Tegangan Menengah</td>
+                            <td>Telp. 081313101437, 081313101437; e-mail:pt.ritme.instalasi@gmail.com</td>
+                            <td>Jl. Darmodiharjo Rt049/006 No. 11 Sukamelang Subang, Kab, Subang, Jawa Barat</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>62</td>
+                            <td>PT Global Sertifikasi Jaya</td>
+                            <td>Telp. (021) 55691199, Fax. -; e-mail: globalsertifikasijaya@gmail.com</td>
+                            <td>Ruko Villa Melati Mas Square Blok A-1 No. 21, Jl. Raya Serpong Lengkong Karya Serpong Utara, Kota Tangerang Selatan, Banten</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>63</td>
+                            <td>PT Sertifikasi Mutu Instalasi Listrik Tegangan Rendah</td>
+                            <td>Telp. (0421) 2915405, Fax. (0421) 2915405; e-mail: pt.semilter88@gmail.com</td>
+                            <td>Kompleks BTN Pondok Indah No. 08 Lumpue Bacukiki Barat Kota Pare Pare, Sulawesi Selatan</td>
+                            <td> TM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="Distribusi" class="tab-content">
+            <h2>Ruang Lingkup: Instalasi Distribusi</h2>
+            
+            <div class="legend">
+                <h3>Keterangan Spesialisasi</h3>
+                <ul>
+                    <li><strong>TR:</strong> Tegangan Rendah (Low Voltage)</li>
+                    <li><strong>TM:</strong> Tegangan Menengah (Medium Voltage)</li>
+                </ul>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nomor</th>
+                            <th>Nama Lembaga</th>
+                            <th>Telepon/Email</th>
+                            <th>Alamat</th>
+                            <th>Spesialisasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>PT PLN (Persero) Pusat Sertifikasi</td>
+                            <td>Telp. (021) 7900034, 7892034, 7943450; e-mail: niaga@pin-jaser.co.id</td>
+                            <td>Jl. Laboratorium Duren Tiga Jakarta 12769</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>PT Andalan Mutu Energi</td>
+                            <td>Telp. (022) 7309261, 7309262, 081322909040, 0811218321, 081322040533, Fax. (022) 7331984; e-mail: andalan.mutu.energi@gmail.com</td>
+                            <td>Jl. Palem Raya No.6-8, Soekarno Hatta, Bandung, Jawa Barat 40286</td>
+                            <td> TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>PT Deria Cahaya Gemilang</td>
+                            <td>Telp. (021) 7709863; Email: deria.cg@gmail.com info@litdecagem.co.id</td>
+                            <td>Rukan Pesona View Blok A No 5, Jl. Ir. H. Juanda, Kelurahan Mekar Jaya, Kecamatan Sukajaya, Kota Depok</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>PT. Lintas Prima Energi</td>
+                            <td>Telp. (021) 83795355, Fax. (021) 83795355 email: lintasprimaenergi@gmail.com</td>
+                            <td>Gedung AKLI, JI. KH Abdullah Syafe le No. 37, Lapangan Roos, Tebet, Jakarta Selatan 12840</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>PT Masaryo Gatra Nastiti</td>
+                            <td>Telp. (021) 53163456, Fax. (021) 53163457 email: administrasi@mgn.co.id</td>
+                            <td>Ruko Bidex Blok B No. 21, Jl. Pahlawan Seribu BSD City, Serpong, Kota Tangerang Selatan, Banten 15321</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>PT Sumber Teknik Instalasi Kelistrikan</td>
+                            <td>Telp. (0291) 6905519, Fax. (0291) 6904219; e-mail: stikindonesia@gmail.com</td>
+                            <td>Jl. Pemuda No 55, Kabupaten Demak, Jawa Tengah 59511</td>
+                            <td>TM,TR</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>PT Silma Instrumentama</td>
+                            <td>Telp. (021) 7508764, Fax. (021) 75907776, e-mail: ptsilma_instrumentama@yahoo.com</td>
+                            <td>Jl. Ciputat Raya No. 42-H, Pondok Pinang, Jakarta Selatan 12310</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>PT Mosadewa Energi Konsulindo</td>
+                            <td>Telp. (0251) 7594825, Fax. (0251) 7594825; e-mail: mekon.slo@gmail.com</td>
+                            <td>Bukit Cimanggu City, Taman Mediterania Blok A8 No. 10, Kel. Cibadak Kec. Tanah Sareal Kota Bogor 16168</td>
+                            <td>TMM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>PT Surveyor Indonesia (Persero)</td>
+                            <td>Telp. (021) 5265526, Fax. (021) 5265525 email: surveyorindonesia@ptsi.co.id</td>
+                            <td>Graha Surveyor Indonesia, Jl. Jend. Gatot Subroto Kav. 56 Jakarta Selatan, DKI Jakarta</td>
+                            <td>TM;</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>PT Lintas Sinergi Kompetensi Nasional</td>
+                            <td>Telp. (021) 22837666, Fax. (021) 22837427; e-mail: mail.lskn@gmail.com</td>
+                            <td>Soepomo Office Park Blok N, Jl. DR. Soepomo No. 143, Jakarta Selatan</td>
+                            <td> TM dan TR;</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>PT Multi Energytama Nusantara</td>
+                            <td>Telp. (031) 8290293, Fax. (031) 8290293; e-mail: multienergytama.nusantara@gmail.com</td>
+                            <td>Jl. Ketintang Selatan I No. 2 Kav. 101, Surabaya</td>
+                            <td> TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>PT Sarana Deteksi Energi</td>
+                            <td>Telp. (021) 22967358, (021) 82460361, 081211624624, 081316150150 email: saranadeteksienergi@gmail.com</td>
+                            <td>Ruko Little Cina JD 15 Legenda Wisata Gn. Putri Kabupaten Bogor Jawa Barat 16965</td>
+                            <td> TM </td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>PT Nalendra Halilintar Samudra</td>
+                            <td>Telp. (021) 22793388, Hp. 08112996055, Fax. (021) 29049485, email: info@nalendra.id, Website: www.nalendra.id</td>
+                            <td>Ruko Duta Mas Fatmawati Blok B1 No. 34 Cipete Utara Kebayoran Baru</td>
+                            <td>TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>PT. Inspeksi Sumber Energi</td>
+                            <td>Telp./Fax (021) 47868540, email: info@is-energi.co.id</td>
+                            <td>Jl. Tubagus Badarudin No. 1 Rt 006/001, Kel. Jatinegara Kaum, Kec Pulogadung, Jakarta Timur 13250</td>
+                            <td>TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>PT. Inspeksi Sumber Energi</td>
+                            <td>Telp./Fax (021) 47868540, email: info@is-energi.co.id</td>
+                            <td>Jl. Tubagus Badarudin No. 1 Rt 006/001, Kel. Jatinegara Kaum, Kec Pulogadung, Jakarta Timur 13250</td>
+                            <td>TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td>PT Energi Solusi Borneo</td>
+                            <td>Telp. (0541) 4111646/085347580444, 0811555748; Email. energisb@gmail.com</td>
+                            <td>Jl. P. Suryantara Ruko Komplek Puspita Bukit Pinang No. 02,RT. 05, Kel. Samarinda Ulu, Kota Samarinda, Kalimantan Timur</td>
+                            <td> TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td>PT Sabda Duta Paramitha</td>
+                            <td>Telp. (031) 8291426, Fax. (031) 8272454 email: sabda.duta@gmail.com</td>
+                            <td>Jl. Gayung Kebonsari XI/4 Surabaya, Jawa Timur</td>
+                            <td> TR</td>
+                        </tr>
+                        <tr>
+                            <td>18</td>
+                            <td>PT Prima Teknik System</td>
+                            <td>Telp. (031) 8538222, 8553222, Fax. (021) 8550181; e-mail: marketing@primateksys.com</td>
+                            <td>Komplek Pertokoan & Perkantoran Gateway F-20, Jl. Raya Waru, Aloha, Sidoarjo 61256</td>
+                            <td>TM, TR;</td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td>PT SUCOFINDO (Persero)</td>
+                            <td>Telp. (021) 7983666 Ext. 1116, 1124; Fax. (021) 7986473, 7983888; e-mail: vtobing@sucofindo.co.id</td>
+                            <td>Graha Sucofindo, Jl. Raya Pasar Minggu Kav.34, Jakarta Selatan, DKI Jakarta</td>
+                            <td> TM, TR.</td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td>PT Deteksi Instalasi Nasional</td>
+                            <td>Telp. (022) 87241369, 87242845; Fax. (022) 8724 2736; e-mail: deteksi.instalasi.nasional@gmail.com</td>
+                            <td>Surapati Core blok F-7, JI. PHH Mustofa No. 39, Bandung 40192</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td>PT Deteksi Instalasi Nasional</td>
+                            <td>Telp. (022) 87241369, 87242845; Fax. (022) 8724 2736; e-mail: deteksi.instalasi.nasional@gmail.com</td>
+                            <td>Surapati Core blok F-7, JI. PHH Mustofa No. 39, Bandung 40192</td>
+                            <td> TR</td>
+                        </tr>
+                        <tr>
+                            <td>22</td>
+                            <td>PT Pelita Hati SLO</td>
+                            <td>Telp. 08129395595, 087888780448, Fax. (021) 8404690 email: pelitahati_slo@yahoo.co.id</td>
+                            <td>Jl. H. Matalih No. 121 RT. 009 RW. 010, Kel. Bintara Jaya, Kec. Bekasi Barat, Kota Bekasi, Jawa Barat</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>23</td>
+                            <td>PT Pelita Hati SLO</td>
+                            <td>Telp. 08129395595, 087888780448, Fax. (021) 8404690 email: pelitahati_slo@yahoo.co.id</td>
+                            <td>Jl. H. Matalih No. 121 RT. 009 RW. 010, Kel. Bintara Jaya, Kec. Bekasi Barat, Kota Bekasi, Jawa Barat</td>
+                            <td> TR</td>
+                        </tr>
+                        <tr>
+                            <td>24</td>
+                            <td>PT Energy Solusi Electrindo</td>
+                            <td>Telp. (021) 45850763, Fax. (021) 45850763; e-mail: information@eseslo.com</td>
+                            <td>Ruko Bukit Gading Mediterania Blok AA-15 Lt. 2, Jl. Boulevard Bukit Gading Raya, Jakarta 14240</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td>PT Sertifikasi Mandiri Sejahtera</td>
+                            <td>Telp. (021) 70710571, Fax. (021) 7205949 email: ptsms.2011@yahoo.co.id</td>
+                            <td>Komplek Golden Plaza Fatmawati J27 Lantai 2, Jl. RS Fatmawati No. 15, Kel. Gandaria Selatan Kec. Cilandak, Kota Administrasi Jakarta Selatan, DKI Jakarta</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>26</td>
+                            <td>PT Serkolinas Aman Nusantara</td>
+                            <td>Telp. (021) 2187416, (021) 2187416; e-mail: serkolinas.amannusantara@gmail.com</td>
+                            <td>Ruko Taman Pondok Kelapa Blok D.1 Jl. Raya Pondok Kelapa, Duren Sawit Jakarta Timur</td>
+                            <td>TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>27</td>
+                            <td>PT Elrei Dasera Nusantara</td>
+                            <td>021-7539297</td>
+                            <td>Gd. Dutagaruda Jl. Gunung Sahari I No.46 Rt 018 Rw 004 Senen, Jakarta Pusat, DKI Jakarta</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>28</td>
+                            <td>PT Ira Konsultan Indonesia</td>
+                            <td>021-78892217</td>
+                            <td>Jl. H. Abdul Hamid No.47 Cawang Kramatjati, Jakarta Timur, DKI Jakarta</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>29</td>
+                            <td>PT Super Power Teknindo</td>
+                            <td>0778-417138</td>
+                            <td>Komplek Batama Blok D No 9 Kelurahan Lubuk Baja Kota Kecamatan Lubuk Baja, Kota Batam, Kepulauan Riau</td>
+                            <td> TM.</td>
+                        </tr>
+                        <tr>
+                            <td>30</td>
+                            <td>PT Kemilau Cahaya Perkasa</td>
+                            <td>HP 082170492424</td>
+                            <td>Jl. Yos Sudarso Gg. Jahan 8 No.2c RT 001 Kampung Baru Tanjung Pinang Barat, Kota Tanjung Pinang, Kepulauan Riau</td>
+                            <td> TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>31</td>
+                            <td>PT Indonesia Ofisial Sertifikasi Hutama</td>
+                            <td>HP 081234546624</td>
+                            <td>Perum Gunungsari Indah Blok Aa No.15 Rt 005 Rw 006 Kedurud Karangpilang, Kota Surabaya, Jawa Timur</td>
+                            <td> TM</td>
+                        </tr>
+                        <tr>
+                            <td>32</td>
+                            <td>PT JASA INSPEKSI KETENAGALISTRIKAN</td>
+                            <td>HP 081372761823</td>
+                            <td>Jl. Raya Padang- Bukittinggi KM 45 Sicincin, Desa/Kelurahan Sicincin, Kec. 2 x 11 Enam Lingkuang, Kab. Padang Pariaman, Provinsi Sumatera Barat</td>
+                            <td>  TR</td>
+                        </tr>
+                        <tr>
+                            <td>33</td>
+                            <td>PT Indo Karya Senior</td>
+                            <td>Telp. (021) 7654870, Fax. (021) 7654871; e-mail: iks@indokaryasenior.com</td>
+                            <td>Ruko Fatmawati Mas Blok I No.106, Jl. Fatmawati Raya Kav. 20, Kel. Cilandak Barat, Kec. Cilandak, Jakarta Selatan</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>34</td>
+                            <td>PT Rekayasa Daya Energi</td>
+                            <td>Telp. (0411) 453966, Fax. (0411) 453966, Email. rekayasadayaenergi@gmail.com</td>
+                            <td>JI. Aroepala (JI. Hertasning Baru), Permata Hijau X/06, Kel. Pandang Kec. Panakukang</td>
+                            <td> TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>35</td>
+                            <td>PT Deteksi Jasa Ketenagalistrikan</td>
+                            <td>Telp. (021) 6590127, Fax. (021) 6590127; e-mail: devinurtsyani@gmail.com</td>
+                            <td>JI. Taman Sari VIII No. 27 A, RT 2 RW 6, Kel. Taman Sari, Kec. Taman Sari, Jakarta Barat, DKI Jakarta</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>36</td>
+                            <td>PT Gold Nusantara Abadi</td>
+                            <td>Telp. 083818004900; e-mail: gna_slo@yahoo.com</td>
+                            <td>Ruko Sentral Niaga Kalimalang Blok A2 No. 9, Jl. Ahmad Yani, Bekasi 14114</td>
+                            <td>TM</td>
+                        </tr>
+                        <tr>
+                            <td>37</td>
+                            <td>PT Sarana Listrik Industri</td>
+                            <td>Telp. (0251) 8318239, (0251)7564327; e-mail: sliforslo@gmail.com</td>
+                            <td>Jl. Raya Pajajaran, Komp. BPT C12 RT 004/RW006, Kel. Babakan, Bogor, Jawa Barat</td>
+                            <td> TM.</td>
+                        </tr>
+                        <tr>
+                            <td>38</td>
+                            <td>PT Elektrindo Multikarya Abadi</td>
+                            <td>Telp. (024) 76431371, Email. elektrindo.mk1@gmail.com</td>
+                            <td>Jl. Puspanjolo Timur Raya No. 94A, Kel. Cabean, Kec. Semarang Barat, Semarang, Jawa Tengah</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>39</td>
+                            <td>PT Daya Elektrika Nusantaratama</td>
+                            <td>Telp. (021) 29613933, Fax. (021) 29613933; e-mail: dayaelektrika@yahoo.com</td>
+                            <td>Gedung IS Plaza Lt. 8, Ruang 801, Jl. Raya Pramuka Kav. 150, Kec, Matraman, Jakarta Timur, DKI Jakarta</td>
+                            <td> TR</td>
+                        </tr>
+                        <tr>
+                            <td>40</td>
+                            <td>PT Sarana Multi Semesta</td>
+                            <td>e-mail: saranamultisemesta@gmail.com</td>
+                            <td>Jl. Ngumban Surbakti No.17 A Tanjung Sari Kec. Medan Selayang, Kota Medan,</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>41</td>
+                            <td>PT Canggah Surya Kusumah</td>
+                            <td>Telp. (021) 48705603, Fax. (021) 48705605; e-mail: ptcsk18@gmail.com</td>
+                            <td>Ruko Pulo Gebang Permai Blok F No. 12A, RT. 006 RW. 012 Kel. Pulo Gebang Kec. Cakung Kota Adm. Jakarta Timur, DKI Jakarta</td>
+                            <td>TM dan TR</td>
+                        </tr>
+                        <tr>
+                            <td>42</td>
+                            <td>PT Atelir Alad Aditama</td>
+                            <td>Telp. (021) 29304033, Fax. (021) 29304032; e-mail: erinar@aaa-id.energy</td>
+                            <td>Gandaria 8 Office Lt. 19 Unit A3, Jl. Sultan Iskandar Utara, Kec. Kebayoran Lama, Kota Adm. Jakarta Selatan, DKI Jakarta</td>
+                            <td>TM  TR</td>
+                        </tr>
+                        <tr>
+                            <td>43</td>
+                            <td>PT Karya Inspeksi Kelistrikan Indonesia</td>
+                            <td>Telp. (0421) 2915536, Fax. (0421) 2915536; e-mail: pt.kikisulbar@gmail.com</td>
+                            <td>Lorong 2 Desa Tommo, Kel. Tommo, Kec. Tommo, Kabupaten Mamuju, Sulawesi Barat</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>44</td>
+                            <td>PT Deteksi Energi Nasional</td>
+                            <td>Telp. 20503836, Fax. 20503836; e-mail: pt.den.oss@gmail.com, LSI.Competency@gmail.com</td>
+                            <td>Komp. Surapati Core Blok K-7, Jl. PPH.Mustofa No. 39 RT 004/010 Kel. Pasirlayung, Kec. Cibeuning Kidul, Kota Bandung, Jawa Barat</td>
+                            <td>TM, TR</td>
+                        </tr>
+                        <tr>
+                            <td>45</td>
+                            <td>PT Sertifikasi Instalasi Prima Nawa Sinergi</td>
+                            <td>Telp. (0247) 472456, Fax. (0247) 472456; e-mail: sipsinergi9@gmail.com</td>
+                            <td>Jl. Bukit Agung Blok A No. 1a Sumurboto Banyumanik, Kota Semarang, Jawa Tengah</td>
+                            <td> TM dan TR.</td>
+                        </tr>
+                        <tr>
+                            <td>46</td>
+                            <td>PT Energi Solusi Nasional</td>
+                            <td>Telp. (022) 2517600, Fax. (022) 2517600; e-mail: energisolusinasional@gmail.com</td>
+                            <td>Jl. Cigadung Raya Selatan, No.35 RT.006 RW.008 Kel. Cigadung, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat</td>
+                            <td>TM.</td>
+                        </tr>
+                        <tr>
+                            <td>47</td>
+                            <td>PT Intek Electrical Indonesia</td>
+                            <td>Telp. (0287) 471868, Fax. (0287) 471868; e-mail: intek.indonesia@gmail.com</td>
+                            <td>JL.Yos sudarso 139 A Gombong, Kab. Kebumen, Jawa Tengah</td>
+                            <td>TM TR</td>
+                        </tr>
+                        <tr>
+                            <td>48</td>
+                            <td>PT Pemeriksa Instalasi Tegangan Menengah</td>
+                            <td>Telp. (022) 88885578, (022) 88885578; e-mail: pitmindonesia2020@gmail.com</td>
+                            <td>Jl. Terusan Jakarta No. 330 Kav. 25 Sukamiskin Arcamanik, Kota bNdung, Jawa Barat</td>
+                            <td> TM.</td>
+                        </tr>
+                        <tr>
+                            <td>49</td>
+                            <td>PT Global Sertifikasi Jaya</td>
+                            <td>Telp. (021) 55691199, Fax. -; e-mail: globalsertifikasijaya@gmail.com</td>
+                            <td>Ruko Villa Melati Mas Square Blok A-1 No. 21, Jl. Raya Serpong Lengkong Karya Serpong Utara, Kota Tangerang Selatan, Banten</td>
+                            <td> TM,TR</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="Transmisi" class="tab-content">
+            <h2>Ruang Lingkup: Instalasi Transmisi</h2>
+            
+            <div class="legend">
+                <h3>Keterangan Spesialisasi</h3>
+                <ul>
+                    <li><strong>GI:</strong> Gardu Induk</li>
+                    <li><strong>TT:</strong> Tegangan Tinggi (High Voltage)</li>
+                    <li><strong>TET:</strong> Tegangan Ekstra Tinggi (Extra High Voltage)</li>
+                    <li><strong>JTT:</strong> Jaringan Tegangan Tinggi</li>
+                    <li><strong>JTET:</strong> Jaringan Tegangan Ekstra Tinggi</li>
+                </ul>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nomor</th>
+                            <th>Nama Lembaga</th>
+                            <th>Telepon/Email</th>
+                            <th>Alamat</th>
+                            <th>Spesialisasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>PT PLN (Persero) Pusat Sertifikasi</td>
+                            <td>Telp. (021) 7900034, 7892034, 7943450; e-mail: niaga@pin-jaser.co.id</td>
+                            <td>Jl. Laboratorium Duren Tiga Jakarta 12769</td>
+                            <td>GI, TET, TT</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>PT Andalan Mutu Energi</td>
+                            <td>Telp. (022) 7309261, 7309262, 081322909040, 0811218321, 081322040533, Fax. (022) 7331984; e-mail: andalan.mutu.energi@gmail.com</td>
+                            <td>Jl. Palem Raya No.6-8, Soekarno Hatta, Bandung, Jawa Barat 40286</td>
+                            <td>TET, TT dan Gardu Induk</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>PT Layanan Mutu Ketenagalistrikan</td>
+                            <td>Telp: 021-70623159; Fax: 021-8090193; email: jokosutono62@yahoo.com</td>
+                            <td>Jl. Raya Tengah No 15 RT 004/RW 009, Kel. Tengah, Kec. Kramat</td>
+                            <td>GI</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>PT Masaryo Gatra Nastiti</td>
+                            <td>Telp. (021) 53163456, Fax. (021) 53163457 email: administrasi@mgn.co.id</td>
+                            <td>Ruko Bidex Blok B No. 21, Jl. Pahlawan Seribu BSD City, Serpong, Kota Tangerang Selatan, Banten 15321</td>
+                            <td>TET, TT, GI</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>PT Surveyor Indonesia (Persero)</td>
+                            <td>Telp. (021) 5265526, Fax. (021) 5265525 email: surveyorindonesia@ptsi.co.id</td>
+                            <td>Graha Surveyor Indonesia, Jl. Jend. Gatot Subroto Kav. 56 Jakarta Selatan, DKI Jakarta</td>
+                            <td>GI, TET/TT</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>PT Multi Energytama Nusantara</td>
+                            <td>Telp. (031) 8290293, Fax. (031) 8290293; e-mail: multienergytama.nusantara@gmail.com</td>
+                            <td>Jl. Ketintang Selatan I No. 2 Kav. 101, Surabaya</td>
+                            <td>TT, TET dan GI</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>PT Sabda Duta Paramitha</td>
+                            <td>Telp. (031) 8291426, Fax. (031) 8272454 email: sabda.duta@gmail.com</td>
+                            <td>Jl. Gayung Kebonsari XI/4 Surabaya, Jawa Timur</td>
+                            <td>JTET, JTT dan GI</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>PT SUCOFINDO (Persero)</td>
+                            <td>Telp. (021) 7983666 Ext. 1116, 1124; Fax. (021) 7986473, 7983888; e-mail: vtobing@sucofindo.co.id</td>
+                            <td>Graha Sucofindo, Jl. Raya Pasar Minggu Kav.34, Jakarta Selatan, DKI Jakarta</td>
+                            <td>TET, TT dan GI</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>PT Energy Solusi Electrindo</td>
+                            <td>Telp. (021) 45850763, Fax. (021) 45850763; e-mail: information@eseslo.com</td>
+                            <td>Ruko Bukit Gading Mediterania Blok AA-15 Lt. 2, Jl. Boulevard Bukit Gading Raya, Jakarta 14240</td>
+                            <td>GI</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>PT Energy Solusi Electrindo</td>
+                            <td>Telp. (021) 45850763, Fax. (021) 45850763; e-mail: information@eseslo.com</td>
+                            <td>Ruko Bukit Gading Mediterania Blok AA-15 Lt. 2, Jl. Boulevard Bukit Gading Raya, Jakarta 14240</td>
+                            <td>Jaringan TET/TT</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>PT Elrei Dasera Nusantara</td>
+                            <td>021-7539297</td>
+                            <td>Gd. Dutagaruda Jl. Gunung Sahari I No.46 Rt 018 Rw 004 Senen, Jakarta Pusat, DKI Jakarta</td>
+                            <td>Transmisi TT, TET dan GI</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>PT Super Power Teknindo</td>
+                            <td>0778-417138</td>
+                            <td>Komplek Batama Blok D No 9 Kelurahan Lubuk Baja Kota Kecamatan Lubuk Baja, Kota Batam, Kepulauan Riau</td>
+                            <td>JTT/TET, GI</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>PT Indo Karya Senior</td>
+                            <td>Telp. (021) 7654870, Fax. (021) 7654871; e-mail: iks@indokaryasenior.com</td>
+                            <td>Ruko Fatmawati Mas Blok I No.106, Jl. Fatmawati Raya Kav. 20, Kel. Cilandak Barat, Kec. Cilandak, Jakarta Selatan</td>
+                            <td>TET, TT, GI</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>PT Rekayasa Daya Energi</td>
+                            <td>Telp. (0411) 453966, Fax. (0411) 453966, Email. rekayasadayaenergi@gmail.com</td>
+                            <td>JI. Aroepala (JI. Hertasning Baru), Permata Hijau X/06, Kel. Pandang Kec. Panakukang</td>
+                            <td>Gardu Induk</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+
+            // Sembunyikan semua konten tab
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            // Hapus kelas "active" dari semua tombol tab
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].className = tabbuttons[i].className.replace(" active", "");
+            }
+
+            // Tampilkan konten tab yang diklik dan tambahkan kelas "active" pada tombolnya
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+
+</body>
+</html>
